@@ -3,8 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Nadia Karim — personal branding website for a leadership coach & speaker. SvelteKit + GSAP, form actions.",
-  "scripts": { "dev": "vite dev --port 3009", "build": "vite build", "preview": "vite preview --port 3009", "start": "node build" },
+  "description": "Nadia Karim \u2014 personal branding website for a leadership coach & speaker. SvelteKit + GSAP, form actions.",
+  "scripts": {
+    "dev": "vite dev --port 3009",
+    "build": "vite build",
+    "preview": "vite preview --port 3009",
+    "start": "node build",
+    "build:pages": "node scripts/pages-build.mjs --base /nadia-karim-leadership --out build --cmd \"VITE_PAGES=1 vite build\" --hide src/routes/contact/+page.server.js"
+  },
   "devDependencies": {
     "@fontsource/fraunces": "^5.0.0",
     "@fontsource/inter": "^5.0.0",
@@ -14,6 +20,7 @@
     "gsap": "^3.12.5",
     "lenis": "^1.1.13",
     "svelte": "^5.1.0",
-    "vite": "^5.4.10"
+    "vite": "^5.4.10",
+    "@sveltejs/adapter-static": "^3.0.11"
   }
 }

@@ -1,4 +1,21 @@
-# Nadia Karim — Personal Branding Website (Website 09)
+# Nadia Karim — Personal Branding Website 
+
+> **Live demo:** https://refat-dev.github.io/nadia-karim-leadership/  
+> **Repository:** https://github.com/refat-dev/nadia-karim-leadership
+
+## GitHub Pages deployment
+
+The live demo is a static build published from the `gh-pages` branch:
+
+```bash
+npm install
+npm run build:pages   # static build for https://refat-dev.github.io/nadia-karim-leadership/
+```
+
+`build:pages` builds the site under the `/nadia-karim-leadership/` base path and runs `scripts/gh-pages.mjs`, which prefixes the base path and adds `scripts/gh-shim.js`.
+
+GitHub Pages can't run server code, so on the live demo the shim handles the `/api/*` calls in the browser. Forms, validation and the other flows still work, but the data is saved in your browser's localStorage, and every message says "(Demo mode: saved in your browser.)". To store real submissions on a server, deploy the normal Node build (`npm run build` + `npm start`), as described below.
+
 
 A personal brand site for a fictional leadership coach, keynote speaker and author. Its signature pattern comes from **themarcus.com**: a **giant name with a parallax photo collage** flying over it, a **full-screen statement menu** and a **dark/light theme toggle**.
 
