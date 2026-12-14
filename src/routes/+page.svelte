@@ -1,7 +1,8 @@
 <script>
   /** Home: giant name + parallax collage → intro → expertise → achievements → work → testimonials → CTA. */
   import { expertise, achievements, work, testimonials } from "$lib/content.js";
-  // Collage tiles: abstract "photographs" (original gradient compositions), each with its own scroll speed.
+  import { collage, portrait, photoUrl, srcset } from "$lib/images.js";
+  // Collage tiles: photos over a tinted ground (shown while loading), each with its own scroll speed.
   const tiles = [
     { x: "4%", w: "16vw", h: "21vw", speed: 0.6, bg: "linear-gradient(160deg,#C4553A,#E7B38F)", cap: "Keynote, Lisbon" },
     { x: "26%", w: "20vw", h: "26vw", speed: 1.1, bg: "linear-gradient(200deg,#3E5C76,#9DB4C0)", cap: "Workshop, Dhaka" },
@@ -19,12 +20,13 @@
   <p class="hero-role">Leadership coach · Keynote speaker · Author</p>
   {#each tiles as t, i}
     <figure class="tile" data-speed={t.speed} style="left:{t.x};width:{t.w};height:{t.h};top:{55 + (i % 3) * 22}vh;background:{t.bg}">
-      <span class="tile-shape" aria-hidden="true"></span><figcaption>{t.cap}</figcaption>
+      <img class="tile-img" src={photoUrl(collage[i], 500, 650)} srcset={srcset(collage[i], 500, 1.3)} sizes="20vw" alt={collage[i].alt} loading={i < 4 ? "eager" : "lazy"} decoding="async" /><figcaption>{t.cap}</figcaption>
     </figure>
   {/each}
 </section>
 
 <section class="sec intro">
+  <img class="intro-portrait" src={photoUrl(portrait, 240, 240)} srcset="{photoUrl(portrait, 240, 240)} 1x, {photoUrl(portrait, 480, 480)} 2x" alt={portrait.alt} loading="lazy" decoding="async" data-reveal />
   <p class="kicker">Hello, I'm Nadia</p>
   <p class="intro-text" data-split>I help founders and executives lead with clarity and courage — so their teams can do the best work of their lives.</p>
   <a href="/about" class="link-arrow" data-reveal>My story →</a>

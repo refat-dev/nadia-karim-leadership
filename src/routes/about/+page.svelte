@@ -1,12 +1,13 @@
 <script>
   import { timeline } from "$lib/content.js";
+  import { portrait, photoUrl, srcset } from "$lib/images.js";
 </script>
 <svelte:head><title>About — Nadia Karim</title><meta name="description" content="Nadia Karim's background: organisational psychologist, people leader and founder of The Courage Lab." /></svelte:head>
 <section class="sec page-top">
   <p class="kicker">About</p>
   <h1 class="h1" data-split>From psychology lab to the boardroom.</h1>
   <div class="about-grid">
-    <div class="portrait" data-reveal aria-hidden="true"><span>NK</span></div>
+    <div class="portrait" data-reveal><img src={photoUrl(portrait, 800, 1000)} srcset={srcset(portrait, 800, 1.25)} sizes="(max-width: 800px) 100vw, 45vw" alt={portrait.alt} decoding="async" /></div>
     <div data-reveal="stagger">
       <p class="lead">I grew up in Chattogram, studied organisational psychology in London, and spent a decade helping fast-growing companies stay human as they scaled.</p>
       <p class="muted">Today I coach founders and executives, run The Courage Lab, and speak to audiences around the world about decision-making, inclusion and leadership under pressure. My approach blends research with real-world practice — and a lot of honest conversation.</p>
